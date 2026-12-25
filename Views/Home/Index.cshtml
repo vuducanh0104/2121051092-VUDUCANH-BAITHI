@@ -8,7 +8,10 @@
         <span class="section-label">Hệ thống quản lý đào tạo</span>
         <h1>Chất lượng đào tạo,<br />được nhìn thấy rõ ràng.</h1>
         <p>Đánh giá mức độ đạt chuẩn đầu ra từ kết quả thi, giúp khoa CNTT ra quyết định dựa trên dữ liệu.</p>
-        <a class="button" asp-controller="KetQuaThi" asp-action="Create">＋ Nhập kết quả thi</a>
+        @if (User.IsInRole("GiaoVien"))
+        {
+            <a class="button" asp-controller="KetQuaThi" asp-action="Create">＋ Nhập kết quả thi</a>
+        }
     </div>
     <div class="hero-emblem" aria-hidden="true">
         <span>CĐR</span>

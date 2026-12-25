@@ -1,0 +1,4 @@
+@model MyFirstMVC.Models.BaiThi
+@{ ViewData["Title"] = "Xóa bài thi"; }
+<section class="page-heading"><div><span class="section-label">Xác nhận</span><h1>Xóa bài thi?</h1></div></section>
+<section class="panel"><p>Bạn có chắc muốn xóa <b>@Model.TenBaiThi</b>? Các kết quả thi liên quan cũng sẽ bị xóa.</p><form asp-action="Delete" method="post"><input type="hidden" asp-for="MaBaiThi" /><button class="button danger">Xóa</button> <a asp-action="Index" class="button secondary">Hủy</a></form></section>

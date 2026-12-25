@@ -1,0 +1,13 @@
+@model MyFirstMVC.Models.KetQuaThi
+@{
+    ViewData["Title"] = "Xóa kết quả thi";
+}
+<section class="page-heading"><div><span class="section-label">Xác nhận</span><h1>Xóa kết quả thi?</h1><p>Thao tác này sẽ xóa toàn bộ điểm câu hỏi liên quan.</p></div></section>
+<section class="panel">
+    <p>Bạn có chắc muốn xóa kết quả của <b>@Model.SinhVien?.HoTen</b> cho bài <b>@Model.BaiThi?.TenBaiThi</b>?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="MaKetQuaThi" />
+        <button class="button danger" type="submit">Xóa kết quả</button>
+        <a asp-action="Index" class="button secondary">Hủy</a>
+    </form>
+</section>

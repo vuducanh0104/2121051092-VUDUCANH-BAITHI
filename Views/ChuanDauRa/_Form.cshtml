@@ -1,0 +1,9 @@
+@model MyFirstMVC.Models.ChuanDauRa
+<input type="hidden" asp-for="MaChuanDauRa" />
+<div class="form-grid">
+  <div class="form-group"><label asp-for="MaMonHoc">Môn học</label><select asp-for="MaMonHoc" asp-items="ViewBag.MonHocOptions"><option value="">-- Chọn môn học --</option></select></div>
+  <div class="form-group"><label asp-for="MaCDR">Mã CĐR</label><input asp-for="MaCDR" class="input" placeholder="Ví dụ: CDR1" /></div>
+  <div class="form-group full"><label asp-for="TenChuanDauRa">Tên chuẩn đầu ra</label><input asp-for="TenChuanDauRa" class="input" /></div>
+  <div class="form-group full"><label asp-for="MoTa">Mô tả</label><textarea asp-for="MoTa" rows="3"></textarea></div>
+  <div class="form-group"><label asp-for="MucDoDat">Ngưỡng đạt (%)</label><input asp-for="MucDoDat" class="input" type="number" min="0" max="100" /></div>
+</div>

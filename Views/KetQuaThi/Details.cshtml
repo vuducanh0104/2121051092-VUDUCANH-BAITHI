@@ -1,0 +1,29 @@
+@model MyFirstMVC.ViewModels.KetQuaThiDetailsViewModel
+@{
+    ViewData["Title"] = "Chi tiết kết quả thi";
+}
+<section class="page-heading">
+    <div><span class="section-label">Kết quả đánh giá</span><h1>@Model.SinhVien</h1><p>@Model.BaiThi · @Model.MonHoc</p></div>
+    <a asp-action="Index" class="button secondary">← Quay lại</a>
+</section>
+<section class="panel">
+    <div class="details-grid">
+        <div class="detail-item"><span>Sinh viên</span><b>@Model.SinhVien</b></div>
+        <div class="detail-item"><span>Lớp</span><b>@Model.Lop</b></div>
+        <div class="detail-item"><span>Bài thi</span><b>@Model.BaiThi</b></div>
+        <div class="detail-item"><span>Ngày thi</span><b>@Model.NgayThi.ToString("dd/MM/yyyy")</b></div>
+        <div class="detail-item"><span>Tổng điểm</span><b>@Model.TongDiem</b></div>
+        <div class="detail-item"><span>Trạng thái</span><span class="badge @(Model.TrangThai == "Đạt" ? "" : "warning")">@Model.TrangThai</span></div>
+    </div>
+</section>
+<section class="panel">
+    <div class="panel-heading"><div><h2>Mức độ đạt chuẩn đầu ra</h2><p>Đánh giá từ điểm các câu hỏi gắn với từng CĐR.</p></div></div>
+    @foreach (var item in Model.CdrResults)
+    {
+        <div class="cdr-row">
+            <strong>@item.MaCDR</strong>
+            <div><b>@item.TenChuanDauRa</b><div class="progress-track"><div class="progress-bar" style="width:@item.TyLeDat%"></div></div></div>
+            <span class="badge @(item.DaDat ? "" : "warning")">@item.TyLeDat%</span>
+        </div>
+    }
+</section>

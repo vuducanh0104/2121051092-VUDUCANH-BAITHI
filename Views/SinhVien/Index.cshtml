@@ -1,0 +1,10 @@
+@model IEnumerable<MyFirstMVC.Models.SinhVien>
+@{ ViewData["Title"] = "Sinh viên"; }
+<section class="page-heading"><div><span class="section-label">Danh mục</span><h1>Sinh viên</h1><p>Quản lý thông tin sinh viên tham gia đánh giá chuẩn đầu ra.</p></div><a asp-action="Create" class="button">＋ Thêm sinh viên</a></section>
+<section class="panel">
+  <form method="get" class="search-form"><input class="input" name="search" value="@ViewBag.Search" placeholder="Tìm tên hoặc lớp..." /><button class="button secondary">Tìm kiếm</button></form>
+  <div class="table-wrap"><table><thead><tr><th>Họ tên</th><th>Lớp</th><th>Email</th><th>Thao tác</th></tr></thead><tbody>
+  @foreach (var item in Model) { <tr><td><b>@item.HoTen</b></td><td>@item.Lop</td><td>@item.Email</td><td><a asp-action="Edit" asp-route-id="@item.MaSinhVien" class="button secondary small">Sửa</a> <a asp-action="Delete" asp-route-id="@item.MaSinhVien" class="button danger small">Xóa</a></td></tr> }
+  </tbody></table></div>
+  @if (!Model.Any()) { <div class="empty-state">Chưa có sinh viên phù hợp.</div> }
+</section>

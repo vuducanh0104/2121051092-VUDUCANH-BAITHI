@@ -1,0 +1,7 @@
+@model IEnumerable<MyFirstMVC.Models.ChuanDauRa>
+@{ ViewData["Title"] = "Chuẩn đầu ra"; }
+<section class="page-heading"><div><span class="section-label">Danh mục</span><h1>Chuẩn đầu ra</h1><p>Thiết lập CĐR theo môn học và ngưỡng mức độ đạt.</p></div><a asp-action="Create" class="button">＋ Thêm CĐR</a></section>
+<section class="panel"><form method="get" class="search-form"><input class="input" name="search" value="@ViewBag.Search" placeholder="Tìm mã hoặc tên CĐR..." /><button class="button secondary">Tìm kiếm</button></form>
+<div class="table-wrap"><table><thead><tr><th>Mã CĐR</th><th>Tên chuẩn đầu ra</th><th>Môn học</th><th>Ngưỡng đạt</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td><b>@item.MaCDR</b></td><td>@item.TenChuanDauRa</td><td>@item.MonHoc?.TenMonHoc</td><td>@item.MucDoDat%</td><td><a asp-action="Edit" asp-route-id="@item.MaChuanDauRa" class="button secondary small">Sửa</a> <a asp-action="Delete" asp-route-id="@item.MaChuanDauRa" class="button danger small">Xóa</a></td></tr> }
+</tbody></table></div>@if (!Model.Any()) { <div class="empty-state">Chưa có chuẩn đầu ra phù hợp.</div> }</section>

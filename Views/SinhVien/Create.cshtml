@@ -1,0 +1,4 @@
+@model MyFirstMVC.Models.SinhVien
+@{ ViewData["Title"] = "Thêm sinh viên"; }
+<section class="page-heading"><div><span class="section-label">Danh mục</span><h1>Thêm sinh viên</h1></div></section>
+<section class="panel"><form asp-action="Create" method="post"><partial name="_Form" model="Model" /><div style="margin-top:22px"><button class="button">Lưu</button> <a asp-action="Index" class="button secondary">Hủy</a></div></form></section>

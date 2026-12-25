@@ -1,0 +1,10 @@
+@model IEnumerable<MyFirstMVC.Models.CauHoi>
+@{ ViewData["Title"] = "Câu hỏi"; }
+<section class="page-heading"><div><span class="section-label">Ma trận đánh giá</span><h1>Câu hỏi & chuẩn đầu ra</h1><p>Liên kết mỗi câu hỏi với CĐR để tự động tính mức độ đạt.</p></div><a asp-action="Create" class="button">＋ Thêm câu hỏi</a></section>
+<section class="panel">
+  <form method="get" class="search-form"><select class="input" name="maBaiThi" asp-items="ViewBag.BaiThiOptions"><option value="">-- Tất cả bài thi --</option></select><button class="button secondary">Lọc</button></form>
+  <div class="table-wrap"><table><thead><tr><th>Bài thi</th><th>Câu hỏi</th><th>CĐR</th><th>Điểm tối đa</th><th>Thao tác</th></tr></thead><tbody>
+  @foreach (var item in Model) { <tr><td>@item.BaiThi?.TenBaiThi</td><td><b>@item.NoiDung</b></td><td><span class="badge">@item.ChuanDauRa?.MaCDR</span></td><td>@item.DiemToiDa</td><td><a asp-action="Edit" asp-route-id="@item.MaCauHoi" class="button secondary small">Sửa</a> <a asp-action="Delete" asp-route-id="@item.MaCauHoi" class="button danger small">Xóa</a></td></tr> }
+  </tbody></table></div>
+  @if (!Model.Any()) { <div class="empty-state">Chưa có câu hỏi phù hợp.</div> }
+</section>

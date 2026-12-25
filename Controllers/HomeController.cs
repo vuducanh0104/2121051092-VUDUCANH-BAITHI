@@ -1,14 +1,30 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyFirstMVC.Models;
+using MyFirstMVC.Security;
+using MyFirstMVC.Services;
 
 namespace MyFirstMVC.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly KetQuaThiService _service;
+
+    public HomeController(KetQuaThiService service)
     {
-        return View();
+        _service = service;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        if (User.IsInRole(RoleNames.Student))
+        {
+            return RedirectToAction("Index", "KetQuaThi");
+        }
+
+        return View(await _service.GetDashboardAsync());
     }
 
     public IActionResult Privacy()

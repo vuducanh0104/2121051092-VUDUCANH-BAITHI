@@ -1,0 +1,4 @@
+@model MyFirstMVC.Models.MonHoc
+@{ ViewData["Title"] = "Xóa môn học"; }
+<section class="page-heading"><div><span class="section-label">Xác nhận</span><h1>Xóa môn học?</h1></div></section>
+<section class="panel"><p>Bạn có chắc muốn xóa <b>@Model.TenMonHoc</b>? Các CĐR, bài thi liên quan cũng sẽ bị xóa.</p><form asp-action="Delete" method="post"><input type="hidden" asp-for="MaMonHoc" /><button class="button danger">Xóa</button> <a asp-action="Index" class="button secondary">Hủy</a></form></section>

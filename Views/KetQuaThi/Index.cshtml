@@ -1,0 +1,45 @@
+@model IEnumerable<MyFirstMVC.Models.KetQuaThi>
+@{
+    ViewData["Title"] = "Kết quả thi";
+}
+
+<section class="page-heading">
+    <div><span class="section-label">Quản lý dữ liệu</span><h1>Kết quả thi</h1><p>Theo dõi điểm từng câu hỏi, tổng điểm và mức độ đạt chuẩn đầu ra.</p></div>
+    @if (User.IsInRole("GiaoVien"))
+    {
+        <a asp-action="Create" class="button">＋ Nhập kết quả</a>
+    }
+</section>
+
+<section class="panel">
+    <div class="toolbar">
+        <form method="get" class="search-form">
+            <input class="input" name="search" value="@ViewBag.Search" placeholder="Tìm sinh viên hoặc bài thi..." />
+            <button class="button secondary" type="submit">Tìm kiếm</button>
+        </form>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Sinh viên</th><th>Lớp</th><th>Bài thi</th><th>Điểm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><b>@item.SinhVien?.HoTen</b></td><td>@item.SinhVien?.Lop</td><td>@item.BaiThi?.TenBaiThi</td>
+                    <td><b>@item.TongDiem</b></td>
+                    <td><span class="badge @(item.TrangThai == "Đạt" ? "" : "warning")">@item.TrangThai</span></td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.MaKetQuaThi" class="button secondary small">Chi tiết</a>
+                        @if (User.IsInRole("GiaoVien"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.MaKetQuaThi" class="button secondary small">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@item.MaKetQuaThi" class="button danger small">Xóa</a>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any()) { <div class="empty-state">Chưa có kết quả thi phù hợp.</div> }
+</section>

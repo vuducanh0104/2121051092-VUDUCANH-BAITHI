@@ -1,0 +1,9 @@
+@model MyFirstMVC.Models.BaiThi
+<input type="hidden" asp-for="MaBaiThi" />
+<div class="form-grid">
+  <div class="form-group"><label asp-for="MaMonHoc">Môn học</label><select asp-for="MaMonHoc" asp-items="ViewBag.MonHocOptions"><option value="">-- Chọn môn học --</option></select></div>
+  <div class="form-group"><label asp-for="NgayThi">Ngày thi</label><input asp-for="NgayThi" class="input" type="date" /></div>
+  <div class="form-group full"><label asp-for="TenBaiThi">Tên bài thi</label><input asp-for="TenBaiThi" class="input" /></div>
+  <div class="form-group"><label asp-for="HinhThuc">Hình thức</label><input asp-for="HinhThuc" class="input" placeholder="Thực hành / Tự luận" /></div>
+  <div class="form-group"><label asp-for="TongDiem">Tổng điểm</label><input asp-for="TongDiem" class="input" type="number" min="1" /></div>
+</div>

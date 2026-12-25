@@ -1,0 +1,7 @@
+@model MyFirstMVC.Models.MonHoc
+<input type="hidden" asp-for="MaMonHoc" />
+<div class="form-grid">
+  <div class="form-group"><label asp-for="MaMon">Mã môn</label><input asp-for="MaMon" class="input" /><span asp-validation-for="MaMon" class="validation"></span></div>
+  <div class="form-group"><label asp-for="SoTinChi">Số tín chỉ</label><input asp-for="SoTinChi" class="input" type="number" min="1" /><span asp-validation-for="SoTinChi" class="validation"></span></div>
+  <div class="form-group full"><label asp-for="TenMonHoc">Tên môn học</label><input asp-for="TenMonHoc" class="input" /><span asp-validation-for="TenMonHoc" class="validation"></span></div>
+</div>

@@ -1,0 +1,7 @@
+@model MyFirstMVC.Models.SinhVien
+<input type="hidden" asp-for="MaSinhVien" />
+<div class="form-grid">
+  <div class="form-group"><label asp-for="HoTen">Họ tên</label><input asp-for="HoTen" class="input" /><span asp-validation-for="HoTen" class="validation"></span></div>
+  <div class="form-group"><label asp-for="Lop">Lớp</label><input asp-for="Lop" class="input" /><span asp-validation-for="Lop" class="validation"></span></div>
+  <div class="form-group full"><label asp-for="Email">Email</label><input asp-for="Email" class="input" type="email" /><span asp-validation-for="Email" class="validation"></span></div>
+</div>

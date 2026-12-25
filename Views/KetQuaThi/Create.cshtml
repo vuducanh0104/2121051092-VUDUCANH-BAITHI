@@ -1,0 +1,16 @@
+@model MyFirstMVC.ViewModels.KetQuaThiFormViewModel
+@{
+    ViewData["Title"] = "Nhập kết quả thi";
+}
+<section class="page-heading">
+    <div><span class="section-label">Đánh giá CĐR</span><h1>Nhập kết quả thi</h1><p>Chọn bài thi và nhập điểm từng câu hỏi để hệ thống tự tính mức độ đạt chuẩn đầu ra.</p></div>
+</section>
+<section class="panel">
+    <form asp-action="Create" method="post">
+        <partial name="_Form" model="Model" />
+        <div style="display:flex;gap:10px;margin-top:22px">
+            <button class="button" type="submit">Lưu kết quả</button>
+            <a asp-action="Index" class="button secondary">Hủy</a>
+        </div>
+    </form>
+</section>

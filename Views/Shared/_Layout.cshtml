@@ -24,6 +24,17 @@
                     </a>
                     <div class="header-actions">
                         <span class="system-name">CĐR Insight</span>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="current-user">@User.Identity.Name</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                <button class="button secondary small" type="submit">Đăng xuất</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="button secondary small">Đăng nhập</a>
+                        }
                         <button class="menu-button" id="menuButton" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
                     </div>
                 </div>
@@ -32,11 +43,14 @@
                 <div class="header-inner nav-inner">
                     <a asp-controller="Home" asp-action="Index">Trang chủ</a>
                     <a asp-controller="KetQuaThi" asp-action="Index">Kết quả thi</a>
-                    <a asp-controller="SinhVien" asp-action="Index">Sinh viên</a>
-                    <a asp-controller="MonHoc" asp-action="Index">Môn học</a>
-                    <a asp-controller="ChuanDauRa" asp-action="Index">Chuẩn đầu ra</a>
-                    <a asp-controller="BaiThi" asp-action="Index">Bài thi</a>
-                    <a asp-controller="CauHoi" asp-action="Index">Câu hỏi</a>
+                    @if (User.IsInRole("GiaoVien"))
+                    {
+                        <a asp-controller="SinhVien" asp-action="Index">Sinh viên</a>
+                        <a asp-controller="MonHoc" asp-action="Index">Môn học</a>
+                        <a asp-controller="ChuanDauRa" asp-action="Index">Chuẩn đầu ra</a>
+                        <a asp-controller="BaiThi" asp-action="Index">Bài thi</a>
+                        <a asp-controller="CauHoi" asp-action="Index">Câu hỏi</a>
+                    }
                 </div>
             </nav>
         </header>
