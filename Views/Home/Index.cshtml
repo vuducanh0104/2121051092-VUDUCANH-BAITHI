@@ -1,8 +1,92 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Tổng quan";
 }
+@model MyFirstMVC.ViewModels.DashboardViewModel
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-panel">
+    <div class="hero-copy">
+        <span class="section-label">Hệ thống quản lý đào tạo</span>
+        <h1>Chất lượng đào tạo,<br />được nhìn thấy rõ ràng.</h1>
+        <p>Đánh giá mức độ đạt chuẩn đầu ra từ kết quả thi, giúp khoa CNTT ra quyết định dựa trên dữ liệu.</p>
+        <a class="button" asp-controller="KetQuaThi" asp-action="Create">＋ Nhập kết quả thi</a>
+    </div>
+    <div class="hero-emblem" aria-hidden="true">
+        <span>CĐR</span>
+        <b>INSIGHT</b>
+        <small>Đánh giá minh bạch</small>
+    </div>
+</section>
+
+<section class="quickbar" aria-label="Truy cập nhanh">
+    <a asp-controller="KetQuaThi" asp-action="Index"><span>◫</span><b>Kết quả thi</b></a>
+    <a asp-controller="SinhVien" asp-action="Index"><span>◎</span><b>Sinh viên</b></a>
+    <a asp-controller="MonHoc" asp-action="Index"><span>▤</span><b>Môn học</b></a>
+    <a asp-controller="ChuanDauRa" asp-action="Index"><span>✓</span><b>Chuẩn đầu ra</b></a>
+</section>
+
+<section class="stats-grid" aria-label="Chỉ số tổng quan">
+    <article class="stat-card"><span class="stat-icon">◎</span><strong>@Model.TongSinhVien</strong><span>Sinh viên đang quản lý</span></article>
+    <article class="stat-card"><span class="stat-icon">✎</span><strong>@Model.TongBaiThi</strong><span>Bài thi trong hệ thống</span></article>
+    <article class="stat-card"><span class="stat-icon">◫</span><strong>@Model.TongKetQua</strong><span>Kết quả đã nhập</span></article>
+    <article class="stat-card"><span class="stat-icon">✓</span><strong>@Model.TyLeDat%</strong><span>Tỷ lệ kết quả đạt</span></article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <div><h2>Mức độ đạt chuẩn đầu ra</h2><p>Tỷ lệ đạt được tính theo điểm câu hỏi liên kết CĐR.</p></div>
+            <a asp-controller="ChuanDauRa" asp-action="Index" class="button secondary small">Xem CĐR</a>
+        </div>
+        @if (Model.CdrAttainment.Count == 0)
+        {
+            <div class="empty-state">Chưa có dữ liệu đánh giá CĐR.</div>
+        }
+        else
+        {
+            @foreach (var item in Model.CdrAttainment)
+            {
+                <div class="cdr-row">
+                    <strong>@item.MaCDR</strong>
+                    <div>
+                        <b>@item.TenChuanDauRa</b>
+                        <div class="progress-track"><div class="progress-bar" style="width:@item.TyLeDat%"></div></div>
+                    </div>
+                    <span class="badge @(item.DaDat ? "" : "warning")">@item.TyLeDat% · @(item.DaDat ? "Đạt" : "Chưa đạt")</span>
+                </div>
+            }
+        }
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading"><div><h2>Tiến độ đánh giá</h2><p>Tỷ lệ kết quả đạt trên tổng kết quả.</p></div></div>
+        <div style="text-align:center;padding:24px 0">
+            <strong style="font-size:56px;color:var(--primary)">@Model.TyLeDat%</strong>
+            <p style="color:var(--muted)">Kết quả đạt</p>
+            <div class="progress-track"><div class="progress-bar" style="width:@Model.TyLeDat%"></div></div>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Kết quả thi gần đây</h2><p>Các bản ghi mới nhất được nhập vào hệ thống.</p></div>
+        <a asp-controller="KetQuaThi" asp-action="Index" class="button secondary small">Xem tất cả</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Sinh viên</th><th>Bài thi</th><th>Điểm</th><th>Trạng thái</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.KetQuaGanDay)
+            {
+                <tr>
+                    <td><b>@item.SinhVien</b></td>
+                    <td>@item.BaiThi</td>
+                    <td><b>@item.TongDiem</b></td>
+                    <td><span class="badge @(item.TrangThai == "Đạt" ? "" : "warning")">@item.TrangThai</span></td>
+                    <td><a asp-controller="KetQuaThi" asp-action="Details" asp-route-id="@item.MaKetQuaThi" class="button secondary small">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

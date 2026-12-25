@@ -1,4 +1,17 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+const menuButton = document.getElementById("menuButton");
+const headerNav = document.getElementById("headerNav");
 
-// Write your JavaScript code.
+function toggleMenu(open) {
+  headerNav?.classList.toggle("open", open);
+  menuButton?.setAttribute("aria-expanded", String(open));
+}
+
+menuButton?.addEventListener("click", () => {
+  toggleMenu(!headerNav?.classList.contains("open"));
+});
+
+headerNav?.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    toggleMenu(false);
+  }
+});
