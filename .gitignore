@@ -1,0 +1,15 @@
+## Build output
+**/[Bb]in/
+**/[Oo]bj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ASP.NET Core
+appsettings.*.Local.json
+**/wwwroot/lib/
+
